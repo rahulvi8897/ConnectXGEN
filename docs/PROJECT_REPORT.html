@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>ConnectXGEN — Complete Project Report</title>
+<style>
+  :root {
+    --green-950: #04110d;
+    --green-900: #064e3b;
+    --green-700: #0e7c5a;
+    --green-500: #12b886;
+    --green-300: #6ee7b7;
+    --green-100: #d1fae5;
+    --mint: #f1fbf7;
+    --ink: #0f2e27;
+    --muted: #5a746d;
+    --line: #dceee7;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; color: var(--ink); font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.58; }
+  .cover {
+    min-height: 100vh;
+    background: radial-gradient(circle at 16% 10%, #0f513d 0%, #083a2c 42%, #041a13 100%);
+    color: #fff;
+    padding: 76px 64px;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+  .cover::after {
+    content: "";
+    position: absolute;
+    width: 520px; height: 520px; border-radius: 50%;
+    right: -140px; top: -140px;
+    background: radial-gradient(circle, rgba(52,211,153,.34), transparent 65%);
+  }
+  .brand { display: flex; align-items: center; gap: 18px; }
+  .logo {
+    width: 74px; height: 74px; border-radius: 24px; display: grid; place-items: center;
+    background: linear-gradient(135deg, #34f5b0, #12b886 50%, #065f46);
+    box-shadow: 0 20px 50px -18px rgba(52,211,153,.75);
+    font-size: 34px; font-weight: 900; color: #fff;
+  }
+  .brand h1 { margin: 0; font-size: 34px; letter-spacing: -1.4px; }
+  .brand p { margin: 2px 0 0; color: #a7f3d0; letter-spacing: 3px; font-size: 10px; text-transform: uppercase; }
+  .cover h2 { font-size: 58px; line-height: 1.02; letter-spacing: -2.5px; max-width: 760px; margin: 110px 0 20px; }
+  .cover h2 span { color: var(--green-300); }
+  .cover .lede { font-size: 18px; color: #c7f5e5; max-width: 640px; }
+  .cover .meta { margin-top: 64px; display: flex; gap: 34px; color: #a7f3d0; font-size: 13px; }
+  .cover .meta strong { display: block; color: #fff; font-size: 16px; }
+  .badge-row { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .badge { border: 1px solid rgba(167,243,208,.28); background: rgba(52,211,153,.12); color: #d1fae5; padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+
+  main { padding: 54px 64px 72px; }
+  h2.section { font-size: 30px; letter-spacing: -1px; margin: 0 0 14px; color: var(--green-900); border-bottom: 2px solid var(--green-100); padding-bottom: 10px; page-break-after: avoid; }
+  h3 { color: var(--green-900); margin: 28px 0 8px; font-size: 18px; page-break-after: avoid; }
+  p { margin: 8px 0; }
+  .muted { color: var(--muted); }
+  .toc { background: var(--mint); border: 1px solid var(--line); border-radius: 18px; padding: 26px 30px; margin: 8px 0 38px; }
+  .toc h3 { margin-top: 0; }
+  .toc ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 40px; }
+  .toc li { margin: 5px 0; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0; }
+  .grid.two { grid-template-columns: repeat(2, 1fr); }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; page-break-inside: avoid; }
+  .card h4 { margin: 0 0 6px; font-size: 14px; color: var(--green-900); }
+  .card p { margin: 0; font-size: 12.5px; color: var(--muted); }
+  .card .num { font-size: 26px; font-weight: 800; color: var(--green-700); letter-spacing: -1px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 22px; font-size: 12.5px; page-break-inside: auto; }
+  th { background: var(--green-900); color: #fff; text-align: left; padding: 9px 11px; font-size: 11px; letter-spacing: .5px; text-transform: uppercase; }
+  td { border-bottom: 1px solid var(--line); padding: 9px 11px; vertical-align: top; }
+  tr:nth-child(even) td { background: #fbfefc; }
+  code { background: #edf9f4; color: #075e45; padding: 2px 6px; border-radius: 6px; font-family: "Cascadia Code", Consolas, monospace; font-size: 12px; }
+  pre { background: #071e17; color: #d1fae5; padding: 18px 20px; border-radius: 14px; overflow: auto; font-family: "Cascadia Code", Consolas, monospace; font-size: 12px; line-height: 1.55; page-break-inside: avoid; }
+  pre .c { color: #6ee7b7; }
+  .callout { border-left: 4px solid var(--green-500); background: var(--mint); border-radius: 0 14px 14px 0; padding: 14px 18px; margin: 16px 0; font-size: 13px; }
+  .pill { display: inline-block; background: var(--green-100); color: var(--green-900); border-radius: 999px; padding: 3px 9px; font-size: 10.5px; font-weight: 700; margin: 2px 2px 2px 0; }
+  .check { color: var(--green-700); font-weight: 800; }
+  .pagebreak { page-break-before: always; }
+  .arch { display: flex; flex-direction: column; gap: 10px; margin: 18px 0; }
+  .arch .row { display: flex; gap: 10px; }
+  .arch .box { flex: 1; background: var(--mint); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; font-size: 12px; }
+  .arch .box strong { display: block; color: var(--green-900); font-size: 12.5px; }
+  .arch .arrow { text-align: center; color: var(--green-500); font-weight: 800; }
+  footer { margin-top: 42px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+  @media print {
+    .cover { min-height: 100vh; }
+    h2.section { break-after: avoid; }
+    tr, .card, pre { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="brand">
+    <div class="logo">X</div>
+    <div>
+      <h1>Connect<span style="color:#6ee7b7">XGEN</span></h1>
+      <p>Private team communication</p>
+    </div>
+  </div>
+  <h2>Complete project report for a <span>WhatsApp-style</span> realtime platform.</h2>
+  <p class="lede">A production-oriented full-stack application built with Django, Channels, React and Material UI — now with a green brand system, 3D animated splash experience, role-based access control, account tracking and a full audit trail.</p>
+  <div class="badge-row">
+    <span class="badge">Django REST Framework</span>
+    <span class="badge">Django Channels</span>
+    <span class="badge">React + Vite</span>
+    <span class="badge">Redux Toolkit</span>
+    <span class="badge">Material UI</span>
+    <span class="badge">Redis</span>
+    <span class="badge">JWT + RBAC</span>
+  </div>
+  <div class="meta">
+    <div><strong>Version</strong>2.0 — Green UI &amp; RBAC release</div>
+    <div><strong>Generated</strong>December 2026</div>
+    <div><strong>Project root</strong>ConnectXGEN/</div>
+  </div>
+</section>
+
+<main>
+  <div class="toc">
+    <h3>Contents</h3>
+    <ol>
+      <li>Executive summary</li>
+      <li>Technology stack</li>
+      <li>Feature matrix</li>
+      <li>System architecture</li>
+      <li>Backend applications and models</li>
+      <li>REST and WebSocket API reference</li>
+      <li>RBAC, login tracking and audit trail</li>
+      <li>Green design system and 3D splash</li>
+      <li>Project structure</li>
+      <li>Local setup and run guide</li>
+      <li>Production deployment</li>
+      <li>Verification checklist and troubleshooting</li>
+    </ol>
+  </div>
+
+  <h2 class="section">1. Executive summary</h2>
+  <p>ConnectXGEN is a full-stack, realtime messaging workspace built to feel familiar to WhatsApp users while remaining straightforward to run, extend and operate. The backend is a Django project split into small single-responsibility apps; the frontend is a React + Vite single-page app with Redux Toolkit and Material UI.</p>
+  <p>This release focuses on four outcomes requested for the final version:</p>
+  <div class="grid">
+    <div class="card"><h4>Better UI</h4><p>Refreshed green brand palette, Manrope typography, rounded surfaces, chat wallpaper, richer navigation, empty states and message bubbles.</p></div>
+    <div class="card"><h4>3D splash + logo</h4><p>An animated SVG brand mark, orbital rings, perspective rotation, glow, particles and a polished loading sequence.</p></div>
+    <div class="card"><h4>WhatsApp features</h4><p>Realtime messaging, media, voice notes, status, calls, groups, presence, receipts, reactions, replies, pins, stars, archive, mute and disappearing messages.</p></div>
+    <div class="card"><h4>RBAC + tracking</h4><p>Owner/admin/moderator/member roles, suspension, login activity with IP and user agent, and an admin audit console with a downloadable PDF.</p></div>
+    <div class="card"><h4>Admin console</h4><p>Overview metrics, user role management, account suspension, login history and audit events in one role-protected screen.</p></div>
+    <div class="card"><h4>Runbook</h4><p>Complete start-up commands for Redis, the Django/Channels server and the Vite frontend, plus production notes.</p></div>
+  </div>
+
+  <h2 class="section">2. Technology stack</h2>
+  <table>
+    <thead><tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>Backend framework</td><td>Django 6 + Django REST Framework</td><td>HTTP API, ORM, authentication, admin site</td></tr>
+      <tr><td>Realtime</td><td>Django Channels + Daphne + Redis</td><td>WebSocket messaging, typing, presence, call signalling</td></tr>
+      <tr><td>Auth</td><td>SimpleJWT (access + refresh)</td><td>Stateless authentication with automatic refresh on the client</td></tr>
+      <tr><td>Database</td><td>SQLite</td><td>Local/small deployment storage (swap to PostgreSQL for scale)</td></tr>
+      <tr><td>Frontend</td><td>React 18 + Vite</td><td>Single-page application and dev server</td></tr>
+      <tr><td>State</td><td>Redux Toolkit + React Context</td><td>Server state slices, theme mode, WebSocket provider</td></tr>
+      <tr><td>UI</td><td>Material UI 9 + Emotion</td><td>Component system, responsive layout, theming</td></tr>
+      <tr><td>Media</td><td>Pillow + Django media storage</td><td>Avatars, status images, attachments, voice notes</td></tr>
+      <tr><td>Calls</td><td>WebRTC + WebSocket signalling</td><td>Direct and small group audio/video calls</td></tr>
+      <tr><td>Reports</td><td>HTML → PDF (Chrome/wkhtmltopdf)</td><td>This whole-project report</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">3. Feature matrix</h2>
+  <table>
+    <thead><tr><th>Area</th><th>Implemented capability</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Accounts</td><td>Register, login, logout, refresh tokens, profile, avatar, password change</td><td class="check">Complete</td></tr>
+      <tr><td>Messaging</td><td>Direct and group text, images, video, audio, voice notes, documents, replies, forwarding, editing, delete for me/everyone</td><td class="check">Complete</td></tr>
+      <tr><td>Message UX</td><td>Emoji reactions, pins, stars, in-chat and global search, delivery/read ticks, typing indicators, presence</td><td class="check">Complete</td></tr>
+      <tr><td>Chat management</td><td>Mute, pin chat, archive, mark unread, clear chat, chat info, disappearing messages (24h/7d/90d), view-once media</td><td class="check">Complete</td></tr>
+      <tr><td>Groups</td><td>Create, update, delete, avatar, description, add/remove members, admins, leave, group calls</td><td class="check">Complete</td></tr>
+      <tr><td>Status</td><td>Text/image status, 24h expiry, viewers, viewed state</td><td class="check">Complete</td></tr>
+      <tr><td>Calls</td><td>1:1 audio/video, group mesh calls up to 4 participants, call logs, missed filters, duration</td><td class="check">Complete</td></tr>
+      <tr><td>Contacts</td><td>Search users, add/remove contacts, favorites, block/unblock, blocked list</td><td class="check">Complete</td></tr>
+      <tr><td>Notifications</td><td>Realtime notification events, unread counts, mark one/all read</td><td class="check">Complete</td></tr>
+      <tr><td>RBAC</td><td>Owner/admin/moderator/member roles, staff/superuser compatibility, suspension</td><td class="check">Complete</td></tr>
+      <tr><td>Tracking</td><td>Login/logout activity with IP + user agent, last login IP, last active, audit events</td><td class="check">Complete</td></tr>
+      <tr><td>Admin console</td><td>Metrics, user role/suspension management, login history, audit trail, PDF report</td><td class="check">Complete</td></tr>
+      <tr><td>UI</td><td>Green theme, dark mode, animated 3D splash, responsive two-pane chat, redesigned auth</td><td class="check">Complete</td></tr>
+      <tr><td>Mobile app</td><td>Flutter client with 3D splash, auth, chats, realtime messages, status, calls history, contacts, profile and RBAC admin console</td><td class="check">Complete</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section pagebreak">4. System architecture</h2>
+  <div class="arch">
+    <div class="row">
+      <div class="box"><strong>React SPA</strong>Vite · Redux slices · MUI theme · Axios interceptors</div>
+      <div class="box"><strong>WebSocket client</strong>Single /ws/chat/ connection · reconnect · presence</div>
+      <div class="box"><strong>Calls UI</strong>WebRTC peer connections · call manager overlays</div>
+    </div>
+    <div class="arrow">↓ HTTPS / WSS ↓</div>
+    <div class="row">
+      <div class="box"><strong>Daphne + ASGI</strong>HTTP routed to Django, WebSocket routed to Channels</div>
+      <div class="box"><strong>JWT auth</strong>Access token header + token query param for socket</div>
+      <div class="box"><strong>Channels groups</strong>user_&lt;id&gt; for personal events · conversation_&lt;id&gt; for rooms</div>
+    </div>
+    <div class="arrow">↓ ↓ ↓</div>
+    <div class="row">
+      <div class="box"><strong>Django apps</strong>users · authentication · chat · groups · contacts · statuses · calls · notifications</div>
+      <div class="box"><strong>Service layer</strong>Business logic in each app's services.py; views stay thin</div>
+      <div class="box"><strong>Data</strong>SQLite · media files · Redis channel layer + cache</div>
+    </div>
+  </div>
+  <p>The chat domain uses one <code>Conversation</code> container for both direct and group threads, with <code>Participant</code> membership. Group-specific metadata lives in a separate <code>Group</code> model that one-to-one references the conversation. This means message reactions, receipts, pins, stars and moderation logic are implemented once and shared by direct and group chats.</p>
+
+  <h2 class="section">5. Backend applications and models</h2>
+  <table>
+    <thead><tr><th>App</th><th>Key models</th><th>Responsibility</th></tr></thead>
+    <tbody>
+      <tr><td><code>users</code></td><td>User, LoginActivity, AuditLog</td><td>Profiles, RBAC roles, suspension, login tracking, audit trail, admin APIs</td></tr>
+      <tr><td><code>authentication</code></td><td>SimpleJWT token blacklist</td><td>Register, login, refresh, logout and login activity recording</td></tr>
+      <tr><td><code>chat</code></td><td>Conversation, Participant, Message, MessageStatus, MessageReaction, PinnedMessage, StarredMessage, MessageDeleteFor</td><td>Direct/group threads, delivery, reactions, preferences, disappearing messages</td></tr>
+      <tr><td><code>groups</code></td><td>Group</td><td>Group metadata, membership management, admins</td></tr>
+      <tr><td><code>contacts</code></td><td>Contact, BlockedUser</td><td>Address book, favorites, blocking</td></tr>
+      <tr><td><code>statuses</code></td><td>StatusUpdate, StatusView</td><td>24-hour text/image status and viewers</td></tr>
+      <tr><td><code>calls</code></td><td>CallLog</td><td>1:1 and group call logs, durations, missed/rejected states</td></tr>
+      <tr><td><code>notifications</code></td><td>Notification</td><td>Realtime in-app notifications and unread counts</td></tr>
+      <tr><td><code>common</code></td><td>BaseModel</td><td>Shared UUID model base, permissions, pagination, middleware, auth, utilities</td></tr>
+    </tbody>
+  </table>
+  <h3>New fields added in this release</h3>
+  <p><span class="pill">User.role</span> <span class="pill">User.is_suspended</span> <span class="pill">User.last_login_ip</span> <span class="pill">User.last_active_at</span> <span class="pill">Conversation.disappearing_seconds</span> <span class="pill">Participant.is_pinned</span> <span class="pill">Participant.is_archived</span> <span class="pill">Participant.is_favorite</span> <span class="pill">Message.is_view_once</span> <span class="pill">Message.viewed_by</span></p>
+
+  <h2 class="section pagebreak">6. REST and WebSocket API reference</h2>
+  <h3>Authentication and accounts</h3>
+  <table>
+    <thead><tr><th>Method</th><th>Endpoint</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>POST</td><td><code>/api/auth/register/</code></td><td>Create account; first-ever account becomes owner</td></tr>
+      <tr><td>POST</td><td><code>/api/auth/login/</code></td><td>Obtain access/refresh tokens, profile and role; records login activity</td></tr>
+      <tr><td>POST</td><td><code>/api/auth/refresh/</code></td><td>Rotate access token</td></tr>
+      <tr><td>POST</td><td><code>/api/auth/logout/</code></td><td>Blacklist refresh token and record logout</td></tr>
+      <tr><td>GET/PATCH</td><td><code>/api/users/me/</code></td><td>Read/update own profile</td></tr>
+      <tr><td>POST</td><td><code>/api/users/me/avatar/</code></td><td>Upload avatar</td></tr>
+      <tr><td>POST</td><td><code>/api/users/me/change-password/</code></td><td>Change password</td></tr>
+      <tr><td>GET</td><td><code>/api/users/me/login-activity/</code></td><td>Own login/logout history</td></tr>
+      <tr><td>GET</td><td><code>/api/users/search/?q=</code></td><td>Search users to chat or add as contacts</td></tr>
+    </tbody>
+  </table>
+  <h3>Admin / RBAC</h3>
+  <table>
+    <thead><tr><th>Method</th><th>Endpoint</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>GET</td><td><code>/api/admin/overview/</code></td><td>Counts for users, chats, engagement and security</td></tr>
+      <tr><td>GET</td><td><code>/api/admin/users/?q=&amp;role=&amp;status=</code></td><td>List and filter users with role/status</td></tr>
+      <tr><td>PATCH</td><td><code>/api/admin/users/&lt;id&gt;/</code></td><td>Update role, suspension or active state</td></tr>
+      <tr><td>GET</td><td><code>/api/admin/login-activity/</code></td><td>Platform-wide login history</td></tr>
+      <tr><td>GET</td><td><code>/api/admin/audit-logs/</code></td><td>Audit events</td></tr>
+      <tr><td>GET</td><td><code>/api/admin/reports/project.pdf</code></td><td>Download this report</td></tr>
+    </tbody>
+  </table>
+  <h3>Chat</h3>
+  <table>
+    <thead><tr><th>Method</th><th>Endpoint</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>GET</td><td><code>/api/chat/conversations/?archived=true</code></td><td>List active or archived conversations</td></tr>
+      <tr><td>POST</td><td><code>/api/chat/conversations/direct/</code></td><td>Start or reuse a direct chat</td></tr>
+      <tr><td>POST</td><td><code>/api/chat/conversations/&lt;id&gt;/preferences/</code></td><td>Pin, mute, archive, favorite or set disappearing timer</td></tr>
+      <tr><td>POST</td><td><code>/api/chat/conversations/&lt;id&gt;/clear/</code></td><td>Clear chat history for the requesting user</td></tr>
+      <tr><td>GET/POST</td><td><code>/api/chat/conversations/&lt;id&gt;/messages/</code></td><td>Paginated messages / send text, media, voice, view-once</td></tr>
+      <tr><td>POST</td><td><code>/api/chat/messages/&lt;id&gt;/viewed/</code></td><td>Mark a view-once message as opened</td></tr>
+      <tr><td>POST</td><td><code>/api/chat/messages/&lt;id&gt;/forward/</code></td><td>Forward to one or more conversations</td></tr>
+      <tr><td>GET</td><td><code>/api/chat/messages/starred/</code></td><td>Starred messages across chats</td></tr>
+      <tr><td>GET</td><td><code>/api/chat/messages/search/?q=</code></td><td>Global message search</td></tr>
+    </tbody>
+  </table>
+  <h3>WebSocket</h3>
+  <p>Connect to <code>ws://127.0.0.1:8000/ws/chat/?token=&lt;access&gt;</code>. The single per-user socket multiplexes presence, typing, message events, notifications and WebRTC call signalling. Valid client event types include <code>join_conversation</code>, <code>leave_conversation</code>, <code>typing</code>, <code>ping</code>, <code>call_invite</code>, <code>call_answer</code>, <code>call_ice_candidate</code>, <code>call_end</code>, <code>group_call_invite</code>, <code>call_join</code>, <code>mesh_offer</code> and <code>mesh_answer</code>.</p>
+
+  <h2 class="section pagebreak">7. RBAC, login tracking and audit trail</h2>
+  <h3>Roles</h3>
+  <table>
+    <thead><tr><th>Role</th><th>Capabilities</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Owner</strong></td><td>Full workspace control; first account on fresh install; only a superuser can grant owner.</td></tr>
+      <tr><td><strong>Admin</strong></td><td>Admin console access, user role changes, suspension, audit and reports.</td></tr>
+      <tr><td><strong>Moderator</strong></td><td>Reserved for moderation workflows (backend permission class included).</td></tr>
+      <tr><td><strong>Member</strong></td><td>Standard messaging, calls, status, contacts and groups.</td></tr>
+    </tbody>
+  </table>
+  <p>Django <code>is_staff</code> and <code>is_superuser</code> are treated as admin-equivalent for backwards compatibility. Backend authorization is enforced with <code>IsAdminRole</code>; frontend navigation is role-aware but never trusted as the only control.</p>
+  <h3>What is tracked</h3>
+  <div class="grid two">
+    <div class="card"><h4>LoginActivity</h4><p>Every login success/failure and logout, with username snapshot, IP, user agent and timestamp.</p></div>
+    <div class="card"><h4>Account fields</h4><p><code>last_login_ip</code> and <code>last_active_at</code> are updated on sign-in and API activity.</p></div>
+    <div class="card"><h4>AuditLog</h4><p>Administrative mutations such as role changes and suspension, with actor, target, path, status and metadata.</p></div>
+    <div class="card"><h4>Suspension enforcement</h4><p>A suspended account is rejected at login and on subsequent JWT authentication.</p></div>
+  </div>
+  <p>The admin console shows three tabs: <strong>Users &amp; roles</strong>, <strong>Login activity</strong> and <strong>Audit trail</strong>. The Settings screen also shows the signed-in user's own recent sign-in history.</p>
+
+  <h2 class="section">8. Green design system and 3D splash</h2>
+  <p>The design system uses a deep-green brand (<code>#0E7C5A</code>) with mint accents (<code>#12B886</code>, <code>#34D399</code>, <code>#6EE7B7</code>). Light mode uses a soft mint background with white surfaces; dark mode uses a near-black green background with elevated green surfaces. Typography uses Manrope with system fallbacks.</p>
+  <div class="grid">
+    <div class="card"><h4>Brand mark &amp; app icon</h4><p>A layered speech bubble with an interlocked connection X, gradient fill, glass highlight and glow — used in the web app, Flutter splash and generated Android/iOS/web launcher icons.</p></div>
+    <div class="card"><h4>3D splash</h4><p>Perspective stage, rotating logo, three orbital rings moving in opposite directions, floating particles and shimmering title — with no progress bar, just a cinematic brand moment.</p></div>
+    <div class="card"><h4>Navigation</h4><p>Green gradient active states, role chip, unread badges, admin entry and a polished account footer.</p></div>
+    <div class="card"><h4>Chat surface</h4><p>Subtle WhatsApp-inspired wallpaper pattern, tapered bubbles, gradient outgoing messages and view-once cards.</p></div>
+    <div class="card"><h4>Auth</h4><p>Split-screen dark-green brand panel with feature bullets and a glassy form card.</p></div>
+    <div class="card"><h4>Admin</h4><p>Metric cards, sticky tables, role selectors, status chips and activity timelines.</p></div>
+  </div>
+
+  <h2 class="section">9. Flutter mobile app</h2>
+  <p>The repository includes a native Flutter client at <code>mobile/</code>. It uses the same Django API and WebSocket endpoint as the web app, with a mobile-first green interface.</p>
+  <div class="grid two">
+    <div class="card"><h4>Implemented screens</h4><p>Animated 3D splash, login/register, chats, realtime chat thread, status feed/viewer/composer, calls history, contacts, profile and admin console.</p></div>
+    <div class="card"><h4>Networking</h4><p>HTTP client with JWT refresh and WebSocket client with automatic reconnect, conversation rooms and typing events.</p></div>
+    <div class="card"><h4>Chat features</h4><p>Text, image picker, reactions, delete, read ticks, presence/typing, pin/mute/archive, clear chat and profile actions.</p></div>
+    <div class="card"><h4>Install</h4><p>Run <code>./scripts/run-mobile.sh</code> to build the debug APK, install it on the connected emulator/device and launch it.</p></div>
+  </div>
+  <p>Android emulators reach the host backend at <code>10.0.2.2</code>, which is included in the default <code>ALLOWED_HOSTS</code>. For a real phone use <code>--dart-define=API_BASE_URL=http://YOUR_LAN_IP:8000/api</code> and add that IP to <code>ALLOWED_HOSTS</code>.</p>
+
+  <h2 class="section">10. Project structure</h2>
+<pre><span class="c">ConnectXGEN/</span>
+├── backend/
+│   ├── config/            <span class="c"># settings, ASGI, root URLs</span>
+│   ├── common/            <span class="c"># base model, permissions, auth, pagination, middleware, utils</span>
+│   ├── users/             <span class="c"># custom user, RBAC, login/audit models, admin APIs</span>
+│   ├── authentication/    <span class="c"># JWT register/login/refresh/logout</span>
+│   ├── chat/              <span class="c"># conversations, messages, preferences, websocket consumer</span>
+│   ├── groups/            <span class="c"># group metadata and membership services</span>
+│   ├── contacts/          <span class="c"># contacts and blocking</span>
+│   ├── statuses/          <span class="c"># 24-hour status updates</span>
+│   ├── calls/             <span class="c"># call logs</span>
+│   ├── notifications/     <span class="c"># in-app notifications</span>
+│   ├── media/             <span class="c"># uploaded avatars, attachments, status images</span>
+│   ├── logs/              <span class="c"># rotating application logs</span>
+│   ├── db.sqlite3
+│   └── manage.py
+├── mobile/                 <span class="c"># Flutter client (Android/iOS/web)</span>
+│   ├── lib/
+│   │   ├── core/           <span class="c"># API client, WebSocket client, config</span>
+│   │   ├── models/         <span class="c"># user, conversation, message, status, admin models</span>
+│   │   ├── providers/      <span class="c"># auth, chat, admin, theme state</span>
+│   │   ├── screens/        <span class="c"># splash, auth, chats, chat, status, calls, contacts, profile, admin</span>
+│   │   └── widgets/        <span class="c"># brand mark, avatars, empty states</span>
+│   └── android/ ios/ web/
+├── frontend/
+│   ├── src/
+│   │   ├── api/           <span class="c"># axios clients per domain</span>
+│   │   ├── components/    <span class="c"># brand, chat, calls, contacts, groups, layout, common</span>
+│   │   ├── contexts/      <span class="c"># theme mode and chat socket providers</span>
+│   │   ├── hooks/
+│   │   ├── layouts/       <span class="c"># auth and app shell</span>
+│   │   ├── pages/         <span class="c"># splash, auth, chats, admin, status, calls...</span>
+│   │   ├── redux/         <span class="c"># store and slices</span>
+│   │   └── theme/         <span class="c"># light/dark green MUI themes</span>
+│   ├── public/
+│   └── package.json
+├── docs/                  <span class="c"># installation, run instructions, this report</span>
+└── README.md</pre>
+
+  <h2 class="section pagebreak">11. Local setup and run guide</h2>
+  <div class="callout"><strong>Prerequisites:</strong> Python 3.12, Node.js 18+, npm 9+, Redis 6/7. Use three terminals: Redis, backend and frontend.</div>
+  <h3>One-command start</h3>
+<pre><span class="c"># from the project root</span>
+./scripts/start-dev.sh
+<span class="c"># stops backend/frontend when done</span>
+./scripts/stop-dev.sh</pre>
+  <h3>1. Redis</h3>
+<pre><span class="c"># Debian/Ubuntu</span>
+sudo apt-get install redis-server
+redis-server
+redis-cli ping            <span class="c"># expected: PONG</span></pre>
+  <h3>2. Backend</h3>
+<pre>cd ConnectXGEN/backend
+python3 -m venv venv
+source venv/bin/activate          <span class="c"># Windows: venv\Scripts\activate</span>
+pip install -r requirements.txt
+cp .env.example .env              <span class="c"># edit secrets/URLs if needed</span>
+python manage.py migrate
+python manage.py createsuperuser  <span class="c"># optional; first registered user becomes owner</span>
+daphne -b 127.0.0.1 -p 8000 config.asgi:application</pre>
+  <p>Use Daphne, not <code>manage.py runserver</code>, because the app needs ASGI for <code>/ws/chat/</code>. API: <code>http://127.0.0.1:8000/api/</code> · Admin site: <code>http://127.0.0.1:8000/admin/</code> · WebSocket: <code>ws://127.0.0.1:8000/ws/chat/</code>.</p>
+  <h3>3. Frontend</h3>
+<pre>cd ConnectXGEN/frontend
+npm install
+cp .env.example .env
+npm run dev</pre>
+  <p>Open <code>http://localhost:5173</code>. Register the first account (it becomes owner), or use an existing account. To test realtime, use two browser profiles/incognito windows and start a chat between two users.</p>
+  <h3>Environment variables</h3>
+  <table>
+    <thead><tr><th>File</th><th>Variable</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td>backend/.env</td><td>SECRET_KEY</td><td>development secret</td></tr>
+      <tr><td>backend/.env</td><td>DEBUG</td><td>True</td></tr>
+      <tr><td>backend/.env</td><td>ALLOWED_HOSTS</td><td>localhost,127.0.0.1</td></tr>
+      <tr><td>backend/.env</td><td>REDIS_HOST / REDIS_PORT</td><td>127.0.0.1 / 6379</td></tr>
+      <tr><td>backend/.env</td><td>BACKEND_BASE_URL</td><td>http://127.0.0.1:8000</td></tr>
+      <tr><td>frontend/.env</td><td>VITE_API_BASE_URL</td><td>http://127.0.0.1:8000/api</td></tr>
+      <tr><td>frontend/.env</td><td>VITE_WS_BASE_URL</td><td>ws://127.0.0.1:8000/ws</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">12. Production deployment</h2>
+  <ul>
+    <li>Set <code>DEBUG=False</code>, a strong <code>SECRET_KEY</code> and real <code>ALLOWED_HOSTS</code> / <code>CORS_ALLOWED_ORIGINS</code>.</li>
+    <li>Run Django behind Daphne or Uvicorn and place Nginx in front for TLS, static files and media.</li>
+    <li>Point <code>BACKEND_BASE_URL</code> at the public backend origin so media URLs resolve correctly.</li>
+    <li>Build the frontend with <code>npm run build</code> and serve <code>frontend/dist</code> statically.</li>
+    <li>Run Redis with persistence/HA appropriate to your scale; use PostgreSQL for larger deployments.</li>
+    <li>Rotate the demo credentials in <code>user_credentials.csv</code> and remove the file from production artifacts.</li>
+    <li>Restrict the Django admin site and admin console to trusted networks or SSO where possible.</li>
+  </ul>
+
+  <h2 class="section pagebreak">13. Verification checklist and troubleshooting</h2>
+  <h3>Verified in this release</h3>
+  <ul>
+    <li><span class="check">✓</span> <code>python manage.py check</code> reports no issues.</li>
+    <li><span class="check">✓</span> Database migrations apply cleanly.</li>
+    <li><span class="check">✓</span> Login returns tokens, profile and role; login activity is recorded.</li>
+    <li><span class="check">✓</span> Admin endpoints enforce RBAC and return metrics/users/logins.</li>
+    <li><span class="check">✓</span> Chat preference APIs persist pin/archive/mute/disappearing settings.</li>
+    <li><span class="check">✓</span> Frontend production build succeeds and lint has no errors.</li>
+    <li><span class="check">✓</span> Flutter app analyzes/tests cleanly, builds a debug APK and installs on the Android emulator.</li>
+  </ul>
+  <h3>Troubleshooting</h3>
+  <table>
+    <thead><tr><th>Symptom</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>WebSocket fails to connect</td><td>Start the backend with Daphne and ensure Redis is running on port 6379.</td></tr>
+      <tr><td>CORS error</td><td>Add the frontend origin to <code>CORS_ALLOWED_ORIGINS</code> in <code>backend/.env</code>.</td></tr>
+      <tr><td>Media 404</td><td>Check <code>BACKEND_BASE_URL</code> and that <code>DEBUG=True</code> for local media serving.</td></tr>
+      <tr><td>Cannot access admin console</td><td>Set your user role to owner/admin, or mark the account as staff/superuser.</td></tr>
+      <tr><td>Login says suspended</td><td>An admin must clear <code>is_suspended</code> in the admin console.</td></tr>
+      <tr><td>PDF download 404</td><td>Regenerate <code>docs/ConnectXGEN_Project_Report.pdf</code> using the report script.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Bottom line:</strong> ConnectXGEN now delivers a polished green interface, an animated 3D brand moment, a broad WhatsApp-style feature set, enforceable RBAC and account tracking, plus a complete printable project report. The runbook above is enough to start Redis, the Django/Channels backend and the React app.
+  </div>
+
+  <footer>
+    ConnectXGEN — Complete Project Report · Generated December 2026 · This PDF is bundled with the repository at <code>docs/ConnectXGEN_Project_Report.pdf</code> and is downloadable from the admin console.
+  </footer>
+</main>
+</body>
+</html>

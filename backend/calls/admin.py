@@ -1,0 +1,10 @@
+from django.contrib import admin
+
+from calls.models import CallLog
+
+
+@admin.register(CallLog)
+class CallLogAdmin(admin.ModelAdmin):
+    list_display = ("caller", "callee", "call_type", "status", "duration_seconds", "created_at")
+    list_filter = ("call_type", "status")
+    search_fields = ("caller__username", "callee__username")
